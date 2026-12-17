@@ -160,6 +160,22 @@ function doPost(e) {
         payload.rawText
       ));
     }
+    if (action === 'buildArchiveZip') {
+      return jsonOut_(buildArchiveZip(
+        payload.title,
+        payload.items || [],
+        payload.summaryText || ''
+      ));
+    }
+    if (action === 'matchContestRequirements') {
+      return jsonOut_(matchContestRequirements(
+        payload.requirementsText || '',
+        payload.base64Data || '',
+        payload.fileName || '',
+        payload.mimeType || '',
+        payload.records || []
+      ));
+    }
 
     return jsonOut_({ ok: false, code: 400, error: 'Неизвестное действие: ' + action });
   } catch (err) {
@@ -675,6 +691,190 @@ function analyzeWithGemini(base64Data, fileName, mimeType, rawText) {
         ? 'Нет прав UrlFetchApp — запустите testGemini() в редакторе Apps Script'
         : ('Ошибка: ' + msg.slice(0, 160))
     };
+  }
+}
+
+/**
+ * Собирает ZIP-архив из текстовой сводки и прикреплённых файлов Google Диска.
+ * Если итоговый ZIP <= 15 МБ — возвращает base64 для мгновенного скачивания.
+ * Если больше — сохраняет в «Достижения/_Экспорт/» и возвращает ссылку на Диск.
+ */
+function buildArchiveZip(packageTitle, items, summaryText) {
+  try {
+    const safeTitle = String(packageTitle || 'Пакет_достижений')
+      .replace(/[^\p{L}\p{N}\s\-_]/gu, '')
+      .trim()
+      .replace(/\s+/g, '_')
+      .slice(0, 50) || 'Пакет_достижений';
+
+    const blobs = [];
+    blobs.push(Utilities.newBlob(String(summaryText || ''), 'text/plain;charset=utf-8', '00_Сводка_' + safeTitle + '.txt'));
+
+    const missingNotes = [];
+    const usedNames = { };
+
+    function uniqueName(rawName) {
+      let n = String(rawName || 'file').replace(/[\\/:*?"<>|]/g, '_');
+      if (!usedNames[n]) { usedNames[n] = 1; return n; }
+      usedNames[n]++;
+      const dot = n.lastIndexOf('.');
+      return dot > 0 ? n.slice(0, dot) + '_' + usedNames[n] + n.slice(dot) : n + '_' + usedNames[n];
+    }
+
+    (items || []).forEach(function (item) {
+      const secFolder = (SHEET_CONFIG[item.section] && SHEET_CONFIG[item.section].folderName) || 'Разное';
+      const urls = item.urls || [];
+      urls.forEach(function (uObj) {
+        const url = String(uObj.url || '').trim();
+        const label = String(uObj.label || 'Файл');
+        if (!url) return;
+        const fileId = extractDriveFileId_(url);
+        if (!fileId) {
+          missingNotes.push('[' + secFolder + '] ' + (item.title || item.id) + ' — ' + label + ' (внешняя ссылка): ' + url);
+          return;
+        }
+        try {
+          const f = DriveApp.getFileById(fileId);
+          const blob = f.getBlob().copyBlob();
+          blob.setName(secFolder + '/' + uniqueName(f.getName()));
+          blobs.push(blob);
+        } catch (fe) {
+          missingNotes.push('[' + secFolder + '] ' + (item.title || item.id) + ' — ' + label + ' (нет доступа к файлу): ' + url);
+        }
+      });
+    });
+
+    if (missingNotes.length) {
+      blobs.push(Utilities.newBlob(
+        'Внешние или недоступные для упаковки ссылки:\n\n' + missingNotes.join('\n'),
+        'text/plain;charset=utf-8',
+        'README_ссылки.txt'
+      ));
+    }
+
+    const zipName = safeTitle + '_' + Utilities.formatDate(new Date(), Session.getScriptTimeZone(), 'yyyy-MM-dd') + '.zip';
+    const zipBlob = Utilities.zip(blobs, zipName);
+    const sizeBytes = zipBlob.getBytes().length;
+
+    if (sizeBytes <= 15 * 1024 * 1024) {
+      return {
+        ok: true,
+        mode: 'base64',
+        fileName: zipName,
+        sizeBytes: sizeBytes,
+        fileCount: blobs.length,
+        missingCount: missingNotes.length,
+        base64: Utilities.base64Encode(zipBlob.getBytes())
+      };
+    }
+
+    const root = getOrCreateFolder_(DriveApp.getRootFolder(), ROOT_DRIVE_FOLDER_NAME);
+    const expFolder = getOrCreateFolder_(root, '_Экспорт');
+    const savedFile = expFolder.createFile(zipBlob);
+    return {
+      ok: true,
+      mode: 'drive',
+      fileName: zipName,
+      sizeBytes: sizeBytes,
+      fileCount: blobs.length,
+      missingCount: missingNotes.length,
+      url: savedFile.getUrl()
+    };
+  } catch (err) {
+    return { ok: false, error: err && err.message ? err.message : String(err) };
+  }
+}
+
+function extractDriveFileId_(url) {
+  const s = String(url || '');
+  let m = s.match(/\/d\/([a-zA-Z0-9_-]{15,})/);
+  if (m) return m[1];
+  m = s.match(/[?&]id=([a-zA-Z0-9_-]{15,})/);
+  if (m) return m[1];
+  return '';
+}
+
+/**
+ * ИИ-подбор достижений под требования конкурса / стипендии через Gemini API.
+ */
+function matchContestRequirements(requirementsText, base64Data, fileName, mimeType, records) {
+  try {
+    const props = PropertiesService.getScriptProperties();
+    const apiKey = String(props.getProperty('GEMINI_API_KEY') || '').trim();
+    if (!apiKey) {
+      return { ok: false, error: 'GEMINI_API_KEY не задан в Свойствах скрипта' };
+    }
+
+    const customModel = String(props.getProperty('GEMINI_MODEL') || '').trim();
+    const candidates = [customModel, 'gemini-2.5-flash-lite', 'gemini-3.5-flash-lite', 'gemini-3.1-flash-lite', 'gemini-2.5-flash']
+      .filter(function (m, i, arr) { return m && arr.indexOf(m) === i; });
+
+    const compact = (records || []).map(function (r) {
+      return {
+        id: r.id,
+        section: r.section,
+        year: r.year || r.period || '',
+        title: String(r.title || '').slice(0, 140),
+        level: r.level || '',
+        indexing: r.indexing || '',
+        organizer: String(r.organizer || '').slice(0, 80),
+        result: String(r.result || '').slice(0, 80)
+      };
+    });
+
+    const prompt = [
+      'Ты — эксперт по составлению портфолио для конкурсов, грантов и стипендий.',
+      'Изучи требования конкурса (из текста или прикреплённого файла) и выбери из списка ТОЛЬКО реально подходящие записи.',
+      'Верни СТРОГО валидный JSON без markdown:',
+      '{',
+      '  "selectedIds": ["id1", "id2"],',
+      '  "reasons": { "id1": "кратко 1 фразой, почему подходит" },',
+      '  "missing": ["чего не хватает в портфолио под требования"],',
+      '  "summary": "короткий общий вывод (1–2 предложения)"',
+      '}',
+      '',
+      requirementsText ? ('ТРЕБОВАНИЯ КОНКУРСА:\n' + requirementsText) : ('Файл требований: ' + (fileName || 'прикреплён')),
+      '',
+      'ЗАПИСИ ПОРТФОЛИО (JSON):',
+      JSON.stringify(compact)
+    ].join('\n');
+
+    const parts = [{ text: prompt }];
+    if (base64Data && mimeType && (mimeType === 'application/pdf' || mimeType.indexOf('image/') === 0)) {
+      parts.push({ inline_data: { mime_type: mimeType, data: base64Data } });
+    }
+
+    let lastErr = '';
+    for (let i = 0; i < candidates.length; i++) {
+      const model = candidates[i];
+      const endpoint = 'https://generativelanguage.googleapis.com/v1beta/models/' + encodeURIComponent(model) + ':generateContent?key=' + encodeURIComponent(apiKey);
+      const resp = UrlFetchApp.fetch(endpoint, {
+        method: 'post',
+        contentType: 'application/json',
+        muteHttpExceptions: true,
+        payload: JSON.stringify({
+          contents: [{ parts: parts }],
+          generationConfig: { temperature: 0.15, responseMimeType: 'application/json' }
+        })
+      });
+      const status = resp.getResponseCode();
+      const body = resp.getContentText() || '';
+      if (status === 200) {
+        const json = JSON.parse(body);
+        const textOut = (((json.candidates || [])[0] || {}).content || {}).parts;
+        const rawJson = textOut && textOut[0] ? String(textOut[0].text || '') : '';
+        const cleaned = rawJson.replace(/^```json\s*/i, '').replace(/```\s*$/, '').trim();
+        if (!cleaned) { lastErr = 'Пустой ответ от ' + model; continue; }
+        return { ok: true, model: model, result: JSON.parse(cleaned) };
+      }
+      lastErr = 'HTTP ' + status + ' (' + model + ')';
+      if (status !== 404 && status !== 429 && status !== 503) {
+        return { ok: false, error: lastErr };
+      }
+    }
+    return { ok: false, error: lastErr || 'Не удалось получить ответ Gemini' };
+  } catch (err) {
+    return { ok: false, error: err && err.message ? err.message : String(err) };
   }
 }
 

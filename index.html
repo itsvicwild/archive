@@ -74,84 +74,43 @@
       --spring: cubic-bezier(0.34, 1.42, 0.52, 1);
       --decel: cubic-bezier(0.2, 0, 0, 1);
 
-      --rail: #080E0C;
-      --canvas: #0B1210;
-      --track: #111A17;
-      --surface: #141E1B;
-      --card: #1C2723;
-      --card-hover: #23312C;
-      --border: #2F423B;
-      --border-strong: #415A50;
+      --rail: #050A08;
+      --canvas: #070D0B;
+      --track: #0C1411;
+      --surface: #0F1815;
+      --card: #15201C;
+      --card-hover: #1C2A25;
+      --border: #2B3F38;
+      --border-strong: #3C594E;
 
-      --text: #F2F8F5;
-      --text-sec: #B4C7BF;
-      --text-muted: #8CA39A;
+      --text: #F3F9F6;
+      --text-sec: #BFD3CA;
+      --text-muted: #95ADA3;
 
-      --primary-bg: #82EBD0;
-      --primary-hover: #99F2DB;
-      --primary-ink: #05221B;
+      --primary-bg: #7CF0D0;
+      --primary-hover: #96F5DB;
+      --primary-ink: #04211A;
 
-      --emerald-bg: #133C32;
+      --emerald-bg: #10392F;
       --emerald-border: #2F7564;
-      --emerald-text: #B4F5E5;
-      --active-pill: #145244;
-      --active-text: #94F5DC;
-      --active-toggle: #1D725F;
+      --emerald-text: #B8F7E7;
+      --active-pill: #135042;
+      --active-text: #96F7DE;
+      --active-toggle: #1D7360;
 
-      --warn-bg: #402F10;
-      --warn-text: #F5C96B;
-      --coral-bg: #4D2222;
-      --coral-text: #FF9E9E;
-      --mint-badge-bg: #12483B;
-      --mint-badge-text: #84F2D3;
-      --sky-bg: #15344A;
-      --sky-text: #92CEFA;
-      --neutral-bg: #26342F;
-      --neutral-text: #C5D6CF;
-      --scroll-thumb: #2D4039;
-      --scroll-thumb-hover: #405950;
-      --overlay-bg: rgba(4, 9, 8, 0.82);
-    }
-
-    html.theme-light {
-      color-scheme: light;
-      --rail: #EBF4F0;
-      --canvas: #F5FAF8;
-      --track: #E6F2ED;
-      --surface: #FFFFFF;
-      --card: #FFFFFF;
-      --card-hover: #F4FBF8;
-      --border: #DCE8E3;
-      --border-strong: #B6CEC5;
-
-      --text: #0F211C;
-      --text-sec: #3F5950;
-      --text-muted: #5C786E;
-
-      --primary-bg: #006B5D;
-      --primary-hover: #00574B;
-      --primary-ink: #FFFFFF;
-
-      --emerald-bg: #E2F4EE;
-      --emerald-border: #9ED3C2;
-      --emerald-text: #004D40;
-      --active-pill: #D7F5EC;
-      --active-text: #004D40;
-      --active-toggle: #006B5D;
-
-      --warn-bg: #FEF0CE;
-      --warn-text: #7A4B00;
-      --coral-bg: #FDE4E4;
-      --coral-text: #8C1D18;
-      --mint-badge-bg: #DDF5ED;
-      --mint-badge-text: #005243;
-      --sky-bg: #E0F0FF;
-      --sky-text: #0B4A7E;
-      --neutral-bg: #E9F0ED;
-      --neutral-text: #354C44;
-      --scroll-thumb: #C0D6CE;
-      --scroll-thumb-hover: #9BBAB0;
-      --overlay-bg: rgba(15, 33, 28, 0.45);
+      --warn-bg: #45310E;
+      --warn-text: #FFD16E;
+      --coral-bg: #522020;
+      --coral-text: #FFA6A6;
+      --mint-badge-bg: #10493B;
+      --mint-badge-text: #86F5D6;
+      --sky-bg: #13364E;
+      --sky-text: #99D4FF;
+      --neutral-bg: #22302B;
+      --neutral-text: #CFE0D9;
+      --scroll-thumb: #2A3D36;
+      --scroll-thumb-hover: #3D574E;
+      --overlay-bg: rgba(3, 7, 6, 0.86);
     }
 
     html, body {
@@ -202,11 +161,9 @@
     .hover\:bg-ww-mintHover:hover { background-color: var(--primary-hover) !important; }
     .text-ww-mintInk { color: var(--primary-ink) !important; }
     .text-ww-mint { color: #82EBD0 !important; }
-    html.theme-light .text-ww-mint { color: #006B5D !important; }
     .text-ww-mintBright { color: var(--active-text) !important; }
     .hover\:text-ww-mintBright:hover { color: var(--active-text) !important; }
     .hover\:text-ww-mint:hover { color: var(--primary-bg) !important; }
-    html.theme-light .hover\:text-ww-mint:hover { color: #006B5D !important; }
 
     .bg-ww-activePill { background-color: var(--active-pill) !important; }
     .hover\:bg-ww-activePill:hover { background-color: var(--active-pill) !important; }
@@ -239,9 +196,6 @@
       border: 1px solid var(--border);
       overflow: hidden;
       transition: transform 0.2s var(--spring), background-color 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease;
-    }
-    html.theme-light .ww-card {
-      box-shadow: 0 1px 3px rgba(15, 33, 28, 0.04), 0 4px 12px rgba(0, 107, 93, 0.03);
     }
     .ww-card:hover {
       background-color: var(--card-hover);
@@ -451,16 +405,11 @@
     </div>
 
     <div class="flex flex-col items-center gap-2">
-      <button id="btnThemeToggleRail" type="button" class="w-10 h-10 rounded-xl bg-ww-surface hover:bg-ww-cardHover text-ww-textSec hover:text-ww-mint flex items-center justify-center transition-colors border border-ww-border" title="Переключить тему">
-        <i data-lucide="sun" class="w-4 h-4 theme-icon-sun"></i>
-        <i data-lucide="moon" class="w-4 h-4 theme-icon-moon hidden"></i>
-      </button>
+
       <button id="btnLogoutRail" type="button" class="w-10 h-10 rounded-xl bg-ww-surface hover:bg-ww-coralBg text-ww-textSec hover:text-ww-coralText flex items-center justify-center transition-colors border border-ww-border" title="Выйти">
         <i data-lucide="log-out" class="w-4 h-4"></i>
       </button>
-      <button id="btnRailExport" type="button" class="w-10 h-10 rounded-xl bg-ww-surface hover:bg-ww-cardHover text-ww-textSec hover:text-ww-mint flex items-center justify-center transition-colors border border-ww-border" title="Полный бэкап (JSON)">
-        <i data-lucide="database" class="w-4 h-4"></i>
-      </button>
+
     </div>
   </aside>
 
@@ -481,17 +430,24 @@
                 </svg>
                 <span id="heroCountBadge" class="absolute font-display text-xs font-extrabold tabular-nums" style="color: var(--active-text);">7</span>
               </div>
-              <span id="syncBadge" class="px-2 py-0.5 rounded-full text-[10px] font-semibold bg-ww-neutralBg text-ww-textSec border border-ww-border">Локально</span>
+              
             </div>
-            <p id="headerSubtitle" class="text-xs sm:text-sm text-ww-textSec truncate mt-0.5">Научные публикации и тезисы</p>
+            
           </div>
         </div>
 
         <!-- Wild Workspace Action Buttons: Bright Mint Primary + Dark Emerald Split Secondary -->
         <div class="flex items-center gap-2 shrink-0">
-          <button id="btnThemeToggleTop" type="button" class="w-10 h-10 rounded-full bg-ww-card hover:bg-ww-cardHover border border-ww-border text-ww-textSec hover:text-ww-mint flex items-center justify-center transition-colors" title="Светлая / тёмная тема">
-            <i data-lucide="sun" class="w-4 h-4 theme-icon-sun"></i>
-            <i data-lucide="moon" class="w-4 h-4 theme-icon-moon hidden"></i>
+
+          <button
+            id="btnOpenCart"
+            type="button"
+            class="inline-flex items-center gap-1.5 px-3.5 py-2.5 bg-ww-card hover:bg-ww-cardHover border border-ww-border text-ww-text rounded-full text-xs sm:text-sm font-semibold transition-colors"
+            title="Пакет достижений и ИИ-подбор"
+          >
+            <i data-lucide="package" class="w-4 h-4 text-ww-mint"></i>
+            <span class="hidden sm:inline">Пакет</span>
+            <span id="hdrCartCount" class="hidden px-1.5 py-0.2 rounded-full text-[10px] font-extrabold bg-ww-mint text-ww-mintInk tabular-nums">0</span>
           </button>
           <button
             id="btnHeaderAdd"
@@ -564,9 +520,12 @@
   <div id="detailBackdrop" class="backdrop fixed inset-0 bg-black/65 backdrop-blur-[2px] z-50 flex justify-end">
     <div id="detailPanel" class="drawer-panel bg-ww-surface border-l border-ww-border w-full max-w-2xl h-full flex flex-col overflow-hidden sm:rounded-l-[28px] shadow-2xl" role="dialog" aria-modal="true">
       <div class="px-5 sm:px-6 py-4 bg-ww-rail/80 border-b border-ww-border flex items-center justify-between gap-3 shrink-0">
-        <div class="toggle-track">
-          <button id="tabDetailView" type="button" class="toggle-btn px-4 py-1.5 text-xs font-semibold">Просмотр</button>
-          <button id="tabDetailEdit" type="button" class="toggle-btn px-4 py-1.5 text-xs font-semibold">Изменить</button>
+        <div class="flex items-center gap-2">
+          <button id="btnDetailBack" type="button" class="hidden px-3 py-1.5 rounded-full bg-ww-card border border-ww-border text-xs font-semibold text-ww-textSec hover:text-ww-text items-center gap-1.5">
+            <i data-lucide="arrow-left" class="w-3.5 h-3.5"></i>
+            <span>Назад</span>
+          </button>
+          <span id="detailHeaderLabel" class="font-display text-sm font-bold text-ww-text">Карточка записи</span>
         </div>
         <div class="flex items-center gap-1.5">
           <span id="detailSectionChip" class="hidden sm:inline-flex px-3 py-1 rounded-full text-[11px] font-semibold"></span>
@@ -592,7 +551,7 @@
           </div>
           <div>
             <h2 class="font-display text-base sm:text-lg font-bold text-ww-text">Умное добавление</h2>
-            <p class="text-xs text-ww-textSec">Перетащите файл или вставьте текст — раздел определится автоматически</p>
+            
           </div>
         </div>
         <button id="btnCloseAdd" type="button" class="w-9 h-9 rounded-full bg-ww-card hover:bg-ww-cardHover flex items-center justify-center text-ww-textSec hover:text-ww-text transition-colors">
@@ -610,7 +569,7 @@
                 <i data-lucide="upload-cloud" class="w-5 h-5"></i>
               </div>
               <p class="font-display text-sm font-bold text-ww-text">Перетащите PDF, DOCX, JPG/PNG или нажмите для выбора</p>
-              <p class="text-xs text-ww-textSec mt-1">Локальное распознавание раздела по имени файла и ключевым словам</p>
+              
             </div>
             <div id="dzLoading" class="hidden py-3 flex flex-col items-center gap-2">
               <i data-lucide="sparkles" class="w-8 h-8 text-ww-mint shape-loader"></i>
@@ -631,22 +590,9 @@
             </button>
           </div>
 
-          <!-- 5 One-click Demo Samples -->
-          <div class="flex flex-wrap items-center gap-1.5">
-            <span class="text-[11px] font-semibold text-ww-textMuted mr-1">Примеры:</span>
-            <button type="button" data-sample="diploma" class="px-3 py-1 rounded-full bg-ww-card hover:bg-ww-activePill border border-ww-border text-[11px] font-semibold text-ww-textSec hover:text-ww-mintBright transition-colors">Диплом PDF</button>
-            <button type="button" data-sample="gost" class="px-3 py-1 rounded-full bg-ww-card hover:bg-ww-activePill border border-ww-border text-[11px] font-semibold text-ww-textSec hover:text-ww-mintBright transition-colors">Статья по ГОСТ</button>
-            <button type="button" data-sample="talk" class="px-3 py-1 rounded-full bg-ww-card hover:bg-ww-activePill border border-ww-border text-[11px] font-semibold text-ww-textSec hover:text-ww-mintBright transition-colors">Программа конф.</button>
-            <button type="button" data-sample="edu" class="px-3 py-1 rounded-full bg-ww-card hover:bg-ww-activePill border border-ww-border text-[11px] font-semibold text-ww-textSec hover:text-ww-mintBright transition-colors">Удостоверение</button>
-            <button type="button" data-sample="work" class="px-3 py-1 rounded-full bg-ww-card hover:bg-ww-activePill border border-ww-border text-[11px] font-semibold text-ww-textSec hover:text-ww-mintBright transition-colors">Договор стажировки</button>
-          </div>
-
           <div id="smartFeedback" class="hidden rounded-[14px] px-3.5 py-2.5 bg-ww-emeraldBg border border-ww-emeraldBorder/70 text-xs flex flex-wrap items-center justify-between gap-2 text-ww-emeraldText"></div>
 
-          <p class="text-[11px] text-ww-textMuted flex items-start gap-1.5 leading-snug">
-            <i data-lucide="info" class="w-3.5 h-3.5 shrink-0 mt-0.5 text-ww-mint"></i>
-            <span>Анализ выполняется локально по имени файла и эвристикам ключевых слов (в рабочей версии подключается OCR/LLM API).</span>
-          </p>
+
         </div>
 
         <!-- Editable Category Chips -->
@@ -690,6 +636,94 @@
     </div>
   </div>
 
+  
+  <!-- Floating Selection Cart Bar (shows when >=1 item selected) -->
+  <div id="cartFloatingBar" class="hidden fixed bottom-5 left-1/2 -translate-x-1/2 z-40 px-3 max-w-[95vw]">
+    <div class="bg-[#0F2C25] border border-[#2F7564] rounded-full shadow-2xl px-4 py-2.5 flex items-center gap-3">
+      <div class="flex items-center gap-2 text-sm font-bold text-[#F3F9F6] whitespace-nowrap">
+        <i data-lucide="package-check" class="w-4 h-4 text-[#7CF0D0]"></i>
+        <span>Пакет: <span id="cartFloatCount" class="text-[#7CF0D0] tabular-nums">0</span> выбрано</span>
+      </div>
+      <button id="btnFloatOpenCart" type="button" class="px-4 py-1.5 rounded-full bg-ww-mint hover:bg-ww-mintHover text-ww-mintInk text-xs font-extrabold whitespace-nowrap transition-transform active:scale-95">
+        Собрать архив
+      </button>
+      <button id="btnFloatClearCart" type="button" class="w-8 h-8 rounded-full bg-black/25 hover:bg-ww-coralBg text-ww-textSec hover:text-ww-coralText flex items-center justify-center transition-colors" title="Очистить выбор">
+        <i data-lucide="x" class="w-4 h-4"></i>
+      </button>
+    </div>
+  </div>
+
+  <!-- Package Builder + AI Contest Matcher Modal -->
+  <div id="cartBackdrop" class="backdrop fixed inset-0 bg-black/75 backdrop-blur-[2px] z-[60] flex items-center justify-center p-3 sm:p-6">
+    <div class="modal-panel bg-ww-surface border border-ww-border w-full max-w-3xl max-h-[92vh] rounded-[28px] shadow-2xl flex flex-col overflow-hidden" role="dialog" aria-modal="true">
+      <div class="px-6 py-4 bg-ww-rail border-b border-ww-border flex items-center justify-between gap-4 shrink-0">
+        <div class="flex items-center gap-3">
+          <div class="w-10 h-10 rounded-xl bg-ww-activePill text-ww-mintBright flex items-center justify-center shrink-0">
+            <i data-lucide="package" class="w-5 h-5"></i>
+          </div>
+          <div>
+            <h2 class="font-display text-base sm:text-lg font-bold text-ww-text">Пакет достижений</h2>
+            <p class="text-xs text-ww-textSec"><span id="cartModalCount">0</span> записей выбрано для выгрузки</p>
+          </div>
+        </div>
+        <button id="btnCloseCart" type="button" class="w-9 h-9 rounded-full bg-ww-card hover:bg-ww-cardHover flex items-center justify-center text-ww-textSec hover:text-ww-text">
+          <i data-lucide="x" class="w-4 h-4"></i>
+        </button>
+      </div>
+
+      <div class="flex-1 overflow-y-auto px-6 py-5 space-y-5">
+        <!-- Package Title -->
+        <div>
+          <label for="cartTitleInput" class="block text-xs font-bold text-ww-textSec mb-1.5">Название пакета</label>
+          <input id="cartTitleInput" type="text" value="Пакет достижений" placeholder="Например: Заявка на стипендию" class="w-full px-4 py-2.5 text-sm bg-ww-track text-ww-text border border-ww-border focus:border-ww-mint rounded-[14px] focus:outline-none" />
+        </div>
+
+        <!-- AI Contest Matcher -->
+        <div class="bg-ww-track border border-ww-border rounded-[20px] p-4 space-y-3">
+          <div class="flex items-center justify-between gap-2">
+            <div class="flex items-center gap-2 font-display text-sm font-bold text-ww-mintBright">
+              <i data-lucide="sparkles" class="w-4 h-4"></i>
+              <span>Подобрать под конкурс (ИИ)</span>
+            </div>
+            <label class="cursor-pointer inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-ww-card border border-ww-border hover:border-ww-mint text-[11px] font-semibold text-ww-textSec hover:text-ww-text transition-colors">
+              <i data-lucide="paperclip" class="w-3 h-3"></i>
+              <span id="contestFileLabel">Прикрепить PDF/DOCX</span>
+              <input id="contestFileInput" type="file" accept=".pdf,.txt,.doc,.docx" class="hidden" />
+            </label>
+          </div>
+          <textarea id="contestReqInput" rows="2" placeholder="Вставьте требования конкурса или стипендии…" class="w-full px-3.5 py-2.5 text-xs sm:text-sm bg-ww-surface text-ww-text border border-ww-border focus:border-ww-mint rounded-[14px] focus:outline-none resize-y placeholder:text-ww-textMuted"></textarea>
+          <div class="flex items-center justify-end">
+            <button id="btnRunMatcher" type="button" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-ww-mint hover:bg-ww-mintHover text-ww-mintInk text-xs font-bold transition-all active:scale-95">
+              <i data-lucide="wand-2" class="w-3.5 h-3.5"></i>
+              <span>Подобрать записи</span>
+            </button>
+          </div>
+          <div id="matcherOutput" class="hidden rounded-[14px] p-3.5 bg-ww-emeraldBg border border-ww-emeraldBorder/70 text-xs space-y-2 text-ww-text"></div>
+        </div>
+
+        <!-- Selected Items List -->
+        <div class="space-y-2">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-bold uppercase tracking-wider text-ww-textSec">Выбранные записи</span>
+            <button id="btnCartClearAll" type="button" class="text-xs font-semibold text-ww-coralText hover:underline">Очистить всё</button>
+          </div>
+          <div id="cartItemsList" class="space-y-2"></div>
+        </div>
+      </div>
+
+      <div class="px-6 py-4 bg-ww-rail border-t border-ww-border flex flex-wrap items-center justify-end gap-2.5 shrink-0">
+        <button id="btnDownloadCartTxt" type="button" class="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-full bg-ww-emeraldBg hover:bg-[#16493E] border border-ww-emeraldBorder text-ww-emeraldText text-xs sm:text-sm font-semibold transition-colors">
+          <i data-lucide="file-text" class="w-4 h-4"></i>
+          <span>Скачать .txt</span>
+        </button>
+        <button id="btnDownloadCartZip" type="button" class="inline-flex items-center gap-1.5 px-5 py-2.5 rounded-full bg-ww-mint hover:bg-ww-mintHover text-ww-mintInk text-xs sm:text-sm font-bold transition-all active:scale-95">
+          <i data-lucide="archive" class="w-4 h-4"></i>
+          <span>Скачать ZIP с файлами</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
   <!-- Toast Container -->
   <div id="toastContainer" class="fixed bottom-5 right-5 z-[85] flex flex-col gap-2 max-w-sm pointer-events-none"></div>
 
@@ -709,18 +743,7 @@
       function getApiUrl() { try { return localStorage.getItem(API_URL_KEY) || DEFAULT_API_URL; } catch (e) { return DEFAULT_API_URL; } }
       function setApiUrl(u) { try { if (u) localStorage.setItem(API_URL_KEY, u); else localStorage.removeItem(API_URL_KEY); } catch (e) {} }
 
-      function setSyncStatus(mode, text) {
-        const el = document.getElementById('syncBadge');
-        if (!el) return;
-        const map = {
-          local: 'bg-ww-neutralBg text-ww-textSec border-ww-border',
-          syncing: 'bg-ww-skyBg text-ww-skyText border-ww-sky/30',
-          ok: 'bg-ww-mintBadgeBg text-ww-mintBadgeText border-ww-emeraldBorder/50',
-          err: 'bg-ww-coralBg text-ww-coralText border-ww-coralText/30'
-        };
-        el.className = 'px-2 py-0.5 rounded-full text-[10px] font-semibold border ' + (map[mode] || map.local);
-        el.textContent = text;
-      }
+      function setSyncStatus(mode, text) { /* header badge removed per spec */ }
 
       function showLockScreen(errMsg = '') {
         const ls = document.getElementById('lockScreen');
@@ -855,6 +878,9 @@
         addSection: 'articles',
         addPrefill: {},
         addConfidence: null,
+        cart: new Set(),
+        cartReasons: {},
+        contestFile: null,
         confirmCallback: null
       };
 
@@ -896,24 +922,26 @@
         const w = [];
         if (sec === 'articles') {
           const cy = Number(r.citationYear) || 0, ry = Number(r.year) || 0;
-          if (cy && ry && cy !== ry) w.push({ type: 'mismatch', severity: 'high', short: `Год ${ry} ≠ ${cy}`, text: `Расхождение года: в карточке указан ${ry}, в выходных данных — ${cy}.` });
-          if (!cleanVal(r.url)) w.push({ type: 'no_url', severity: 'med', short: 'Нет ссылки', text: 'Отсутствует внешняя ссылка на публикацию.' });
-          if (!cleanVal(r.articleText)) w.push({ type: 'no_text', severity: 'med', short: 'Нет текста', text: 'Не прикреплён полный текст статьи.' });
-          if ((r.document || '').toLowerCase().includes('запрошен')) w.push({ type: 'doc_req', severity: 'med', short: 'Запрошен', text: 'Подтверждающий документ находится в статусе «запрошен».' });
+          if (cy && ry && cy !== ry) {
+            w.push({ type: 'mismatch', severity: 'high', short: `Год ${ry} ≠ ${cy}`, text: `Расхождение года: в карточке указан ${ry}, в выходных данных — ${cy}.` });
+          }
+          if ((r.document || '').toLowerCase().includes('запрошен')) {
+            w.push({ type: 'doc_req', severity: 'med', short: 'Запрошен', text: 'Подтверждающий документ находится в статусе «запрошен».' });
+          }
         } else if (sec === 'talks') {
-          if (!cleanVal(r.title)) w.push({ type: 'no_title', severity: 'high', short: 'Нет названия', text: 'Не указано название доклада.' });
-          else if (/(?:субкульту\.|петербур)\s*$/i.test(r.title)) w.push({ type: 'typo', severity: 'med', short: 'Обрезано название', text: 'Название доклада оборвано в исходной таблице.' });
-          if (!cleanVal(r.document)) w.push({ type: 'no_doc', severity: 'med', short: 'Нет подтв.', text: 'Не прикреплён сертификат/скан выступления.' });
-        } else if (sec === 'achievements') {
-          if (!cleanVal(r.proof)) w.push({ type: 'no_doc', severity: 'med', short: 'Нет подтв.', text: 'Не прикреплён файл подтверждения.' });
+          if (!cleanVal(r.title)) {
+            w.push({ type: 'no_title', severity: 'high', short: 'Нет названия', text: 'Не указано название доклада.' });
+          } else if (/(?:субкульту\.|петербур|…|\.\.\.)\s*$/i.test(r.title)) {
+            w.push({ type: 'typo', severity: 'med', short: 'Обрезано название', text: 'Похоже, название доклада оборвано в исходной таблице.' });
+          }
         } else if (sec === 'education') {
-          if (!cleanVal(r.volume)) w.push({ type: 'no_vol', severity: 'med', short: 'Нет объема', text: 'Не указан объем программы.' });
-          if (!cleanVal(r.proof)) w.push({ type: 'no_doc', severity: 'med', short: 'Нет подтв.', text: 'Не прикреплён сертификат.' });
-          if (r.volume && r.volume.includes('№ 13/2020')) w.push({ type: 'dup', severity: 'med', short: 'Возможный дубль', text: 'Две записи с Сертификатом № 13/2020 (разные сканы: 7 и 8).' });
-        } else {
-          if (!cleanVal(r.tasks)) w.push({ type: 'no_tasks', severity: 'med', short: 'Нет задач', text: 'Не описаны задачи и обязанности.' });
-          if (!cleanVal(r.proof)) w.push({ type: 'no_doc', severity: 'med', short: 'Нет подтв.', text: 'Не прикреплён документ.' });
-          if ((r.organizer || '').toLowerCase().includes('театр в моменте')) w.push({ type: 'dup', severity: 'med', short: 'Пересечение', text: 'Две записи по лагерю «Театр в Моменте» пересекаются (2025 vs 2024–2026).' });
+          if (r.volume && r.volume.includes('№ 13/2020')) {
+            w.push({ type: 'dup', severity: 'med', short: 'Возможный дубль', text: 'В базе две записи с Сертификатом № 13/2020 (разные сканы).' });
+          }
+        } else if (sec === 'work') {
+          if ((r.organizer || '').toLowerCase().includes('театр в моменте')) {
+            w.push({ type: 'dup', severity: 'med', short: 'Пересечение', text: 'Две записи по лагерю «Театр в Моменте» пересекаются по периоду.' });
+          }
         }
         return w;
       }
@@ -1205,6 +1233,9 @@
           return `
             <div class="seg-item px-4 pl-5 py-2.5 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5" style="--accent:${accent}" data-action="open-detail" data-sec="${u.sec}" data-id="${escapeHtml(u.id)}">
               <div class="flex items-center gap-3 min-w-0 flex-1">
+                <button type="button" data-action="toggle-cart" data-sec="${u.sec}" data-id="${escapeHtml(u.id)}" onclick="event.stopPropagation();" class="w-6 h-6 rounded-full border-2 shrink-0 flex items-center justify-center transition-all ${state.cart.has(u.sec + ':' + u.id) ? 'bg-ww-mint border-ww-mint text-ww-mintInk' : 'border-ww-borderStrong hover:border-ww-mint text-transparent'}" title="Добавить в пакет">
+                  <i data-lucide="check" class="w-3.5 h-3.5 stroke-[3]"></i>
+                </button>
                 <div class="expr-badge-shape w-9 h-9 shrink-0 flex items-center justify-center ${badgeCls}">
                   <i data-lucide="${SECTIONS[u.sec].icon}" class="w-4 h-4"></i>
                 </div>
@@ -1232,7 +1263,7 @@
       function renderChrome() {
         const cur = SECTIONS[state.activeTab];
         document.getElementById('heroTitle').textContent = cur.fullLabel;
-        document.getElementById('headerSubtitle').textContent = cur.sub;
+        
         document.getElementById('heroCountBadge').textContent = state.db[state.activeTab].length;
         document.getElementById('menuJsonLabel').textContent = `JSON (${cur.short})`;
 
@@ -1522,6 +1553,9 @@
           return `
             <div class="seg-item px-4 pl-5 py-2.5 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5" style="--accent:${accent}" data-action="open-detail" data-sec="${sec}" data-id="${escapeHtml(r.id)}">
               <div class="flex items-center gap-3 min-w-0 flex-1">
+                <button type="button" data-action="toggle-cart" data-sec="${sec}" data-id="${escapeHtml(r.id)}" onclick="event.stopPropagation();" class="w-6 h-6 rounded-full border-2 shrink-0 flex items-center justify-center transition-all ${state.cart.has(sec + ':' + r.id) ? 'bg-ww-mint border-ww-mint text-ww-mintInk' : 'border-ww-borderStrong hover:border-ww-mint text-transparent'}" title="Добавить в пакет">
+                  <i data-lucide="check" class="w-3.5 h-3.5 stroke-[3]"></i>
+                </button>
                 <div class="expr-badge-shape w-9 h-9 shrink-0 flex items-center justify-center ${shapeCls}">
                   <i data-lucide="${SECTIONS[sec].icon}" class="w-4 h-4"></i>
                 </div>
@@ -1610,6 +1644,14 @@
         document.querySelectorAll('[data-gsec]').forEach(b => b.addEventListener('click', () => { state.globalSecFilter = b.getAttribute('data-gsec'); renderApp(); }));
         document.querySelectorAll('[data-action="jump-sec"]').forEach(b => b.addEventListener('click', () => { const target = b.getAttribute('data-sec'); state.searchScope = 'section'; state.globalSecFilter = ''; switchTab(target); }));
         const cg = document.getElementById('btnClearGlobal'); if (cg) cg.addEventListener('click', resetFilters);
+        document.querySelectorAll('[data-action="toggle-cart"]').forEach(b => b.addEventListener('click', (e) => {
+          e.stopPropagation();
+          const key = b.getAttribute('data-sec') + ':' + b.getAttribute('data-id');
+          if (state.cart.has(key)) state.cart.delete(key);
+          else state.cart.add(key);
+          updateCartBar();
+          renderApp();
+        }));
         document.querySelectorAll('[data-action="open-detail"]').forEach(b => b.addEventListener('click', () => openDetail(b.getAttribute('data-sec'), b.getAttribute('data-id'))));
         document.querySelectorAll('[data-action="copy-summary"]').forEach(b => b.addEventListener('click', () => {
           const sec = b.getAttribute('data-sec'), id = b.getAttribute('data-id');
@@ -1648,8 +1690,8 @@
         const chip = document.getElementById('detailSectionChip');
         chip.textContent = SECTIONS[sec].fullLabel;
         chip.className = `hidden sm:inline-flex px-3 py-1 rounded-full text-[11px] font-semibold ${SECTIONS[sec].chipCls}`;
-        document.getElementById('tabDetailView').className = `toggle-btn px-4 py-1.5 text-xs font-semibold ${state.detailTab === 'view' ? 'is-active' : 'text-ww-textSec hover:text-ww-text'}`;
-        document.getElementById('tabDetailEdit').className = `toggle-btn px-4 py-1.5 text-xs font-semibold ${state.detailTab === 'edit' ? 'is-active' : 'text-ww-textSec hover:text-ww-text'}`;
+        const backBtn = document.getElementById('btnDetailBack'); if (backBtn) backBtn.classList.toggle('hidden', state.detailTab !== 'edit'); if (backBtn) backBtn.classList.toggle('inline-flex', state.detailTab === 'edit');
+        document.getElementById('detailHeaderLabel').textContent = state.detailTab === 'edit' ? 'Редактирование' : 'Карточка записи';
 
         const body = document.getElementById('detailBody');
         if (state.detailTab === 'view') {
@@ -1862,7 +1904,7 @@
       document.addEventListener('click', e => { if (!document.getElementById('splitMenuWrap').contains(e.target)) { splitMenu.classList.add('hidden'); splitBtn.classList.remove('is-open'); } });
       document.getElementById('btnMenuJsonSec').addEventListener('click', () => { splitMenu.classList.add('hidden'); splitBtn.classList.remove('is-open'); exportJson(false); });
       document.getElementById('btnMenuJsonAll').addEventListener('click', () => { splitMenu.classList.add('hidden'); splitBtn.classList.remove('is-open'); exportJson(true); });
-      document.getElementById('btnRailExport').addEventListener('click', () => exportJson(true));
+      
       document.getElementById('btnMenuReset').addEventListener('click', () => {
         splitMenu.classList.add('hidden'); splitBtn.classList.remove('is-open');
         openConfirm('Обновить из таблицы?', 'Локальный кэш будет очищен и загружен заново из Google Таблицы.', 'Обновить', () => { try { localStorage.removeItem(STORAGE_KEY); } catch (e) {} syncFromSheets(); });
@@ -1955,8 +1997,8 @@
 
       document.getElementById('btnCloseDetail').addEventListener('click', closeDetail);
       document.getElementById('detailBackdrop').addEventListener('click', e => { if (e.target === e.currentTarget) closeDetail(); });
-      document.getElementById('tabDetailView').addEventListener('click', () => { state.detailTab = 'view'; renderDetail(); });
-      document.getElementById('tabDetailEdit').addEventListener('click', () => { state.detailTab = 'edit'; renderDetail(); });
+      document.getElementById('btnDetailBack').addEventListener('click', () => { state.detailTab = 'view'; renderDetail(); });
+      
       document.getElementById('btnDetailDelete').addEventListener('click', () => {
         if (!state.selected) return;
         const { section: sec, id } = state.selected;
@@ -1984,36 +2026,10 @@
         if (e.key === 'Escape') {
           if (document.getElementById('confirmBackdrop').classList.contains('open')) closeConfirm();
           else if (document.getElementById('addBackdrop').classList.contains('open')) closeAdd();
+          else if (document.getElementById('cartBackdrop').classList.contains('open')) closeCartModal();
           else if (document.getElementById('detailBackdrop').classList.contains('open')) closeDetail();
         }
       });
-
-      const THEME_KEY = 'wild_archive_theme';
-      function applyTheme(mode) {
-        const isLight = mode === 'light';
-        document.documentElement.classList.toggle('theme-light', isLight);
-        document.querySelectorAll('.theme-icon-sun').forEach(el => el.classList.toggle('hidden', isLight));
-        document.querySelectorAll('.theme-icon-moon').forEach(el => el.classList.toggle('hidden', !isLight));
-        try { localStorage.setItem(THEME_KEY, mode); } catch (e) {}
-      }
-      function toggleTheme() {
-        const isLight = document.documentElement.classList.contains('theme-light');
-        applyTheme(isLight ? 'dark' : 'light');
-      }
-      let savedTheme = 'dark';
-      try { savedTheme = localStorage.getItem(THEME_KEY) || 'dark'; } catch (e) {}
-      applyTheme(savedTheme);
-      document.getElementById('btnThemeToggleRail').addEventListener('click', toggleTheme);
-      document.getElementById('btnThemeToggleTop').addEventListener('click', toggleTheme);
-
-      // Re-sync icon visibility after lucide renders
-      const _origRenderApp = renderApp;
-      renderApp = function () {
-        _origRenderApp();
-        const isLight = document.documentElement.classList.contains('theme-light');
-        document.querySelectorAll('.theme-icon-sun').forEach(el => el.classList.toggle('hidden', isLight));
-        document.querySelectorAll('.theme-icon-moon').forEach(el => el.classList.toggle('hidden', !isLight));
-      };
 
       // Logout buttons
       document.getElementById('btnLogoutRail').addEventListener('click', logout);
@@ -2072,6 +2088,247 @@
       if ('serviceWorker' in navigator) {
         navigator.serviceWorker.register('./sw.js').catch(() => {});
       }
+
+
+      /* ==================== Пакет достижений (Cart) + ИИ-подбор ==================== */
+      function getCartRecords() {
+        const list = [];
+        state.cart.forEach(key => {
+          const [sec, id] = key.split(':');
+          const raw = (state.db[sec] || []).find(x => x.id === id);
+          if (raw) list.push({ key, sec, id, raw });
+        });
+        return list;
+      }
+
+      function updateCartBar() {
+        const n = state.cart.size;
+        const bar = document.getElementById('cartFloatingBar');
+        const cntEl = document.getElementById('cartFloatCount');
+        const hdrCnt = document.getElementById('hdrCartCount');
+        if (cntEl) cntEl.textContent = n;
+        if (hdrCnt) {
+          hdrCnt.textContent = n;
+          hdrCnt.classList.toggle('hidden', n === 0);
+        }
+        if (bar) bar.classList.toggle('hidden', n === 0);
+      }
+
+      function buildPackageSummaryText(title) {
+        const items = getCartRecords();
+        const lines = [title.toUpperCase(), 'Сформировано: ' + new Date().toLocaleDateString('ru-RU'), 'Всего записей: ' + items.length, ''];
+        DATA_KEYS.forEach(sec => {
+          const group = items.filter(x => x.sec === sec);
+          if (!group.length) return;
+          lines.push('=== ' + SECTIONS[sec].fullLabel.toUpperCase() + ' (' + group.length + ') ===');
+          group.forEach((g, idx) => {
+            lines.push((idx + 1) + '. ' + buildSummaryLine(sec, g.raw));
+            const reason = state.cartReasons[g.id];
+            if (reason) lines.push('   Почему подходит: ' + reason);
+            const links = [
+              g.raw.url, g.raw.documentUrl, g.raw.articleTextUrl, g.raw.programUrl, g.raw.textUrl, g.raw.proofUrl
+            ].filter(safeHttpUrl);
+            if (links.length) lines.push('   Файлы/ссылки: ' + [...new Set(links)].join(' | '));
+          });
+          lines.push('');
+        });
+        return lines.join('\n');
+      }
+
+      function renderCartModal() {
+        const items = getCartRecords();
+        document.getElementById('cartModalCount').textContent = items.length;
+        const wrap = document.getElementById('cartItemsList');
+        if (!items.length) {
+          wrap.innerHTML = '<div class="bg-ww-track border border-dashed border-ww-borderStrong rounded-[18px] p-8 text-center text-xs text-ww-textSec">Пока ничего не выбрано. Отметьте записи галочкой в списке или запустите ИИ-подбор выше.</div>';
+          return;
+        }
+        wrap.innerHTML = DATA_KEYS.map(sec => {
+          const group = items.filter(x => x.sec === sec);
+          if (!group.length) return '';
+          return `
+            <div class="space-y-1.5">
+              <div class="text-[11px] font-bold uppercase tracking-wide text-ww-textMuted px-1">${escapeHtml(SECTIONS[sec].fullLabel)} (${group.length})</div>
+              <div class="seg-list">
+                ${group.map(g => {
+                  const title = sec === 'work' ? g.raw.role : (g.raw.title || '(Без названия)');
+                  const reason = state.cartReasons[g.id];
+                  return `
+                    <div class="seg-item px-4 pl-5 py-2.5 flex items-center justify-between gap-3" style="--accent:#7CF0D0">
+                      <div class="min-w-0 flex-1">
+                        <div class="text-sm font-bold text-ww-text truncate">${escapeHtml(title)}</div>
+                        ${reason ? `<div class="text-[11px] text-ww-mint mt-0.5">${escapeHtml(reason)}</div>` : ''}
+                      </div>
+                      <button type="button" data-cart-remove="${escapeHtml(g.key)}" class="w-7 h-7 rounded-full hover:bg-ww-coralBg text-ww-textMuted hover:text-ww-coralText flex items-center justify-center shrink-0">
+                        <i data-lucide="x" class="w-3.5 h-3.5"></i>
+                      </button>
+                    </div>`;
+                }).join('')}
+              </div>
+            </div>`;
+        }).join('');
+        wrap.querySelectorAll('[data-cart-remove]').forEach(b => b.addEventListener('click', () => {
+          state.cart.delete(b.getAttribute('data-cart-remove'));
+          updateCartBar();
+          renderCartModal();
+          renderApp();
+        }));
+        if (window.lucide) lucide.createIcons();
+      }
+
+      function openCartModal() {
+        renderCartModal();
+        document.getElementById('cartBackdrop').classList.add('open');
+        document.body.style.overflow = 'hidden';
+      }
+      function closeCartModal() {
+        document.getElementById('cartBackdrop').classList.remove('open');
+        document.body.style.overflow = '';
+      }
+
+      document.getElementById('btnOpenCart').addEventListener('click', openCartModal);
+      document.getElementById('btnFloatOpenCart').addEventListener('click', openCartModal);
+      document.getElementById('btnCloseCart').addEventListener('click', closeCartModal);
+      document.getElementById('cartBackdrop').addEventListener('click', e => { if (e.target === e.currentTarget) closeCartModal(); });
+      document.getElementById('btnFloatClearCart').addEventListener('click', () => { state.cart.clear(); state.cartReasons = {}; updateCartBar(); renderApp(); });
+      document.getElementById('btnCartClearAll').addEventListener('click', () => { state.cart.clear(); state.cartReasons = {}; updateCartBar(); renderCartModal(); renderApp(); });
+
+      // Contest file attachment
+      document.getElementById('contestFileInput').addEventListener('change', e => {
+        const f = e.target.files[0];
+        if (!f) return;
+        document.getElementById('contestFileLabel').textContent = f.name.slice(0, 24);
+        readFileAsBase64(f, payload => { state.contestFile = payload; });
+      });
+
+      // Run AI Contest Matcher
+      document.getElementById('btnRunMatcher').addEventListener('click', async () => {
+        const reqText = document.getElementById('contestReqInput').value.trim();
+        if (!reqText && !state.contestFile) return showToast('Вставьте требования или прикрепите файл', 'error');
+        const btn = document.getElementById('btnRunMatcher');
+        const out = document.getElementById('matcherOutput');
+        btn.disabled = true;
+        btn.innerHTML = '<span>Подбираю…</span>';
+        out.classList.add('hidden');
+
+        const compactRecords = [];
+        DATA_KEYS.forEach(sec => {
+          (state.db[sec] || []).forEach(r => {
+            compactRecords.push({
+              id: r.id,
+              section: sec,
+              year: r.year || r.period || '',
+              title: sec === 'work' ? r.role : r.title,
+              level: r.level || '',
+              indexing: r.indexing || '',
+              organizer: r.organizer || r.venue || r.conference || '',
+              result: r.result || ''
+            });
+          });
+        });
+
+        try {
+          const resp = await apiCall('matchContestRequirements', {
+            requirementsText: reqText,
+            base64Data: state.contestFile ? state.contestFile.base64 : '',
+            fileName: state.contestFile ? state.contestFile.fileName : '',
+            mimeType: state.contestFile ? state.contestFile.mimeType : '',
+            records: compactRecords
+          });
+          if (resp && resp.ok && resp.result) {
+            const matchedIds = resp.result.selectedIds || [];
+            state.cartReasons = resp.result.reasons || {};
+            let added = 0;
+            matchedIds.forEach(mid => {
+              DATA_KEYS.forEach(sec => {
+                if ((state.db[sec] || []).some(r => r.id === mid)) {
+                  state.cart.add(sec + ':' + mid);
+                  added++;
+                }
+              });
+            });
+            updateCartBar();
+            renderCartModal();
+            renderApp();
+            const missing = resp.result.missing || [];
+            out.innerHTML = `<div class="font-bold text-ww-mintBright">Подобрано записей: ${added} (${escapeHtml(resp.model || 'Gemini')})</div>` +
+              (resp.result.summary ? `<p class="text-ww-text">${escapeHtml(resp.result.summary)}</p>` : '') +
+              (missing.length ? `<div class="pt-1 border-t border-ww-emeraldBorder/50 text-ww-warnText"><b>Чего не хватает:</b> ${missing.map(escapeHtml).join('; ')}</div>` : '');
+            out.classList.remove('hidden');
+          } else {
+            out.innerHTML = `<div class="text-ww-warnText font-semibold">Ошибка подбора: ${escapeHtml((resp && resp.error) || 'не удалось получить ответ')}</div>`;
+            out.classList.remove('hidden');
+          }
+        } catch (err) {
+          out.innerHTML = '<div class="text-ww-coralText font-semibold">Ошибка соединения с API</div>';
+          out.classList.remove('hidden');
+        } finally {
+          btn.disabled = false;
+          btn.innerHTML = '<i data-lucide="wand-2" class="w-3.5 h-3.5"></i><span>Подобрать записи</span>';
+          if (window.lucide) lucide.createIcons();
+        }
+      });
+
+      // Download .txt summary
+      document.getElementById('btnDownloadCartTxt').addEventListener('click', () => {
+        if (!state.cart.size) return showToast('Пакет пуст', 'error');
+        const title = document.getElementById('cartTitleInput').value.trim() || 'Пакет_достижений';
+        const txt = buildPackageSummaryText(title);
+        dl(title.replace(/\s+/g, '_') + '.txt', '\uFEFF' + txt, 'text/plain;charset=utf-8;');
+        showToast('Сводка .txt скачана', 'success');
+      });
+
+      // Download ZIP via Apps Script buildArchiveZip
+      document.getElementById('btnDownloadCartZip').addEventListener('click', async () => {
+        const items = getCartRecords();
+        if (!items.length) return showToast('Пакет пуст', 'error');
+        const btn = document.getElementById('btnDownloadCartZip');
+        const title = document.getElementById('cartTitleInput').value.trim() || 'Пакет достижений';
+        const summaryText = buildPackageSummaryText(title);
+
+        const payloadItems = items.map(g => {
+          const r = g.raw;
+          const urls = [];
+          if (r.documentUrl) urls.push({ label: 'Документ', url: r.documentUrl });
+          if (r.articleTextUrl) urls.push({ label: 'Текст статьи', url: r.articleTextUrl });
+          if (r.programUrl) urls.push({ label: 'Программа', url: r.programUrl });
+          if (r.textUrl) urls.push({ label: 'Текст доклада', url: r.textUrl });
+          if (r.proofUrl) urls.push({ label: 'Подтверждение', url: r.proofUrl });
+          if (r.url && safeHttpUrl(r.url)) urls.push({ label: 'Ссылка', url: r.url });
+          return { id: g.id, section: g.sec, title: g.sec === 'work' ? r.role : r.title, urls };
+        });
+
+        btn.disabled = true;
+        btn.innerHTML = '<span>Собираю ZIP…</span>';
+        try {
+          const resp = await apiCall('buildArchiveZip', { title, items: payloadItems, summaryText });
+          if (resp && resp.ok) {
+            if (resp.mode === 'base64' && resp.base64) {
+              const bin = atob(resp.base64);
+              const bytes = new Uint8Array(bin.length);
+              for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+              const blob = new Blob([bytes], { type: 'application/zip' });
+              const url = URL.createObjectURL(blob);
+              const a = document.createElement('a');
+              a.href = url; a.download = resp.fileName || 'wild_archive.zip';
+              document.body.appendChild(a); a.click(); document.body.removeChild(a);
+              setTimeout(() => URL.revokeObjectURL(url), 1500);
+              showToast(`ZIP готов (${resp.fileCount} файлов)`, 'success');
+            } else if (resp.mode === 'drive' && resp.url) {
+              openExternalUrl(resp.url);
+              showToast('Архив > 15 МБ — сохранён на Google Диск', 'success');
+            }
+          } else {
+            showToast('Ошибка ZIP: ' + ((resp && resp.error) || 'неизвестно'), 'error');
+          }
+        } catch (err) {
+          showToast('Не удалось собрать ZIP', 'error');
+        } finally {
+          btn.disabled = false;
+          btn.innerHTML = '<i data-lucide="archive" class="w-4 h-4"></i><span>Скачать ZIP с файлами</span>';
+          if (window.lucide) lucide.createIcons();
+        }
+      });
 
       // Boot: show Lock Screen if no token saved, else render cached + sync
       renderApp();
